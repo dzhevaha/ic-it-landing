@@ -24,7 +24,7 @@
 .as-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .as-id { flex: 1; min-width: 0; }
 /* phones: the chat can be opened over the whole screen and back */
-.as-full { display: none; flex: none; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.as-full { display: none; flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -12px -12px 0 0;   /* the icon (20px in a 44px target) sits on the header's top and right padding */ padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 .as-full svg { display: block; width: 20px; height: 20px; margin: auto; }
 .as-full .i-off, .as-win.full .as-full .i-on { display: none; }
 .as-win.full .as-full .i-off { display: block; }
