@@ -138,9 +138,15 @@ html.contact-on { overflow: hidden; }
   .f-contact-col { display: flex; padding-top: 24px; border-top: 1px solid rgba(var(--ink-rgb),.15); }
   .f-contact { flex: 1; }
   .f-contact { padding: 16px; font-size: 14px; }
-  .contact-dlg { padding: 28px 20px 24px; }
-  .contact-dlg h2 { font-size: 28px; margin-bottom: 24px; }
-  .contact-send { align-self: stretch; }
+  /* the popup in the site's phone sizes (fixed px like the footer, not --u — on wide phones that grew to 18–21 px) */
+  .contact-dlg { padding: 24px 16px 16px; border-radius: 12px; }
+  .contact-dlg h2 { font-size: 24px; margin: 0 40px 20px 0; }
+  .contact-x { top: 8px; right: 8px; }
+  .contact-form { gap: 20px; }
+  .contact-fields { gap: 8px; }
+  .contact-form input, .contact-form textarea { padding: 14px 16px; font-size: 14px; }
+  .contact-form textarea { height: 104px; }
+  .contact-send { align-self: stretch; padding: 16px; font-size: 14px; }
   .lang-btn, .lang-menu button { font-size: 13px; padding: 8px 12px; gap: 10px; }
   .lang-btn { border-radius: 6px; }
   .lang.open .lang-btn { border-radius: 6px 6px 0 0; }
