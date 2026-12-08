@@ -11,7 +11,7 @@
   const root = el('div', 'as');
   root.innerHTML = `
     <div class="as-win" role="region" aria-labelledby="asName">
-      <div class="as-head"><svg class="as-px" aria-hidden="true" focusable="false"></svg><div class="as-id"><h3 class="display"><span id="asName" data-i18n="as.name"></span><span class="as-tag">Demo</span></h3><p class="as-status"></p></div></div>
+      <div class="as-head"><svg class="as-px" aria-hidden="true" focusable="false"></svg><div class="as-id"><h3 class="display"><span id="asName" data-i18n="as.name"></span><span class="as-tag">Demo</span></h3><p class="as-status"></p></div><button class="as-full" type="button" aria-pressed="false"><svg class="i-on" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="i-off" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 9h-5V4M11 9l6-6M4 11h5v5M9 11l-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
       <div class="as-log" tabindex="0" role="group" data-i18n-aria="as.log"></div>
       <div class="as-ask" role="group" hidden><p></p><div class="as-row"><button class="as-chip act" type="button" data-i18n="as.micOk"></button><button class="as-chip" type="button" data-i18n="as.micNo"></button></div></div>
       <form class="as-form"><textarea rows="1" maxlength="500" data-i18n-ph="as.ph" data-i18n-aria="as.ph"></textarea>
@@ -176,7 +176,28 @@
   });
   askOk.addEventListener('click', () => { allowed = true; mic.focus({ preventScroll: true }); listen(); });
   askNo.addEventListener('click', () => { say(''); mic.focus({ preventScroll: true }); });
-  win.addEventListener('keydown', e => { if (e.key === 'Escape' && rec) { e.preventDefault(); hush(); } });
+  win.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (rec) { e.preventDefault(); hush(); } else if (full) { e.preventDefault(); setFull(false); }
+  });
+
+  /* ---- phones: the chat over the whole screen and back (the button in the corner of the header) ---- */
+  const fullBtn = $('.as-full');
+  let full = false;
+  const fullLabel = () => { fullBtn.setAttribute('aria-pressed', String(full)); fullBtn.setAttribute('aria-label', t(full ? 'as.fullOff' : 'as.full')); fullBtn.title = t(full ? 'as.fullOff' : 'as.full'); };
+  function setFull(on) {
+    if (full === on) return;
+    full = on; win.classList.toggle('full', on); document.documentElement.classList.toggle('as-full-on', on);
+    fullLabel(); if (on) toEnd();
+  }
+  fullBtn.addEventListener('click', () => setFull(!full));
+  addEventListener('resize', () => { if (full && !phone()) setFull(false); });
+  // the headline and the text above the chat: their height (+ the gap) tells the chat how tall it may be on a phone
+  const head = document.querySelector('#cta .cta-text'), cta = document.getElementById('cta');
+  if (head && cta && window.ResizeObserver) {
+    const measure = () => host.style.setProperty('--as-head', Math.ceil(head.getBoundingClientRect().height + (parseFloat(getComputedStyle(cta).rowGap) || 0)) + 'px');
+    new ResizeObserver(measure).observe(head); measure();
+  }
 
   /* ---- the page around doesn't get what happens in the assistant: cubes, snake, keyboard steps. The wheel scrolls the
      talk and, at its ends, the page as usual. A swipe inside the talk stays in the talk. ---- */
@@ -192,7 +213,7 @@
     root.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
     root.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
     root.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
-    micLabel(); if (askBox.dataset.k) askText.textContent = t(askBox.dataset.k);
+    micLabel(); fullLabel(); if (askBox.dataset.k) askText.textContent = t(askBox.dataset.k);
     setState(state);
   };
   addEventListener('ic-lang', () => { words(); talk.forEach(e => { if (!e.busy) e.node.textContent = e.text(); }); if (chips) showChips(chipIds); });
