@@ -57,7 +57,7 @@
 
   window.icAssistantProvider = {
     demo: true,
-    start: ['about', 'docs', 'bank', 'process', 'integrate', 'shop', 'start'],     // the first suggestions
+    start: ['about', 'docs', 'bank', 'start'],     // the first suggestions (at most four: the window starts compact)
     label: id => (TOPICS[id] && TOPICS[id].q ? TOPICS[id].q() : ''),
     ask(question, { topic } = {}) {
       // ?debug only: __assistant.fail() or the message "/error" shows the error state

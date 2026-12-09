@@ -10,14 +10,13 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const root = el('div', 'as');
   root.innerHTML = `
-    <div class="as-win" role="region" aria-labelledby="asName">
-      <div class="as-head"><svg class="as-px" aria-hidden="true" focusable="false"></svg><div class="as-id"><h3 class="display"><span id="asName" data-i18n="as.name"></span><span class="as-tag">Demo</span></h3><p class="as-status"></p></div><button class="as-full" type="button" aria-pressed="false"><svg class="i-on" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="i-off" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 9h-5V4M11 9l6-6M4 11h5v5M9 11l-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+    <div class="as-win rest" role="region" aria-labelledby="asName">
+      <div class="as-head"><svg class="as-px" aria-hidden="true" focusable="false"></svg><div class="as-id"><h3 class="display"><span id="asName" data-i18n="as.name"></span><span class="as-tag">Demo</span></h3><p class="as-status"></p></div><p class="as-hi" data-i18n="as.hi"></p><button class="as-full" type="button" aria-pressed="false"><svg class="i-on" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="i-off" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 9h-5V4M11 9l6-6M4 11h5v5M9 11l-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
       <div class="as-log" tabindex="0" role="group" data-i18n-aria="as.log"></div>
       <div class="as-ask" role="group" hidden><p></p><div class="as-row"><button class="as-chip act" type="button" data-i18n="as.micOk"></button><button class="as-chip" type="button" data-i18n="as.micNo"></button></div></div>
       <form class="as-form"><textarea rows="1" maxlength="500" data-i18n-ph="as.ph" data-i18n-aria="as.ph"></textarea>
         <button class="as-mic" type="button" aria-pressed="false" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-5 0V4A2.5 2.5 0 0 1 9 1.5zM3.5 9a5.5 5.5 0 0 0 11 0M9 14.5v2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <button class="as-send" type="submit" data-i18n-aria="as.send" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15V2M2.5 7.5L8 2l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></form>
-      <p class="as-note" data-i18n="as.note"></p>
       <div class="as-sr" aria-live="polite"></div>
     </div>`;
   host.appendChild(root);
@@ -62,7 +61,24 @@
   }
   // the pressed chip disappears: focus goes to the field (on phones to the log, so no keyboard pops up)
   const keepFocus = () => { if (!root.contains(document.activeElement)) (phone() ? log : ta).focus({ preventScroll: true }); };
+  /* ---- the window starts compact (mark, greeting, four questions, field) and grows to its working height with the first
+     question; the page then moves just enough to keep the field in view ---- */
+  let rest = true, restH = 0;
+  function wake() {
+    if (!rest) return;
+    rest = false;
+    const h0 = win.offsetHeight;
+    win.style.transition = 'none'; win.classList.remove('rest');
+    const h1 = win.offsetHeight;                              // the working height
+    restH = h0; host.dataset.grow = Math.max(0, h1 - h0);
+    win.style.height = h0 + 'px'; void win.offsetHeight;
+    win.style.transition = ''; win.style.height = '';
+    const r = win.getBoundingClientRect(), over = r.top + h1 + 16 - innerHeight;
+    if (over > 0 && !(phone() && document.activeElement === ta)) scrollBy({ top: Math.min(over, r.top - 16), behavior: reduce.matches ? 'instant' : 'smooth' });
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!rest && restH && !win.classList.contains('full')) host.dataset.grow = Math.max(0, win.offsetHeight - restH); }).observe(win);
   function ask(text, topic = null) {
+    wake();
     if (failed) { failed.row.remove(); failed = null; }
     add('me', topic ? () => P.label(topic) : () => text);
     run({ text, topic });
@@ -169,6 +185,7 @@
     try { r.start(); } catch (e) { done(r); say('as.micFail'); }
   }
   mic.addEventListener('click', () => {
+    wake();
     if (rec) return hush();
     if (busy) return;
     if (allowed) return listen();
@@ -187,6 +204,7 @@
   const fullLabel = () => { fullBtn.setAttribute('aria-pressed', String(full)); fullBtn.setAttribute('aria-label', t(full ? 'as.fullOff' : 'as.full')); fullBtn.title = t(full ? 'as.fullOff' : 'as.full'); };
   function setFull(on) {
     if (full === on) return;
+    if (on) wake();
     full = on; win.classList.toggle('full', on); document.documentElement.classList.toggle('as-full-on', on);
     fullLabel(); if (on) toEnd();
   }
@@ -219,7 +237,7 @@
   addEventListener('ic-lang', () => { words(); talk.forEach(e => { if (!e.busy) e.node.textContent = e.text(); }); if (chips) showChips(chipIds); });
 
   words(); S.base('ready');
-  add('bot', () => t('as.hello')); showChips(P.start);
+  add('bot', () => t('as.hello')).node.classList.add('as-hello'); showChips(phone() ? P.start.filter(id => id !== 'bank') : P.start);   // phones: three, so the compact block fits with room for the cubes   // the hello (it says it's a demo) shows once the talk starts
   // the first time the assistant comes into view it says hello (after the mark's intro)
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bored(); } }, { threshold: 0.4 });

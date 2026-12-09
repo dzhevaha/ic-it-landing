@@ -12,9 +12,21 @@
 .as-win { display: flex; flex-direction: column; height: clamp(440px, calc(100vh - 360px), 600px); height: clamp(440px, calc(100dvh - 360px), 600px);
           overflow: hidden; color: var(--ink); border: 2px solid transparent; border-radius: 20px;
           background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
-          animation: as-turn 6s linear infinite paused; transition: box-shadow .3s ease; }
+          position: relative; animation: as-turn 6s linear infinite paused; transition: box-shadow .3s ease, height .5s cubic-bezier(.2,.8,.2,1); }
 .as-win:focus-within, .as-win:hover { animation-play-state: running; }
 .as-win:focus-within { box-shadow: var(--as-glow); }
+
+/* ---- compact start (.rest): the mark in the middle, a greeting under it, four questions, the field — no name, no history;
+   the first question removes .rest and the window grows to its working height (assistant.js) ---- */
+.as-win.rest { height: auto; }
+.as-win.rest .as-head { flex-direction: column; gap: 16px; padding: 32px 24px 4px; border-bottom: 0; text-align: center; }
+.as-win.rest .as-px { width: 72px; height: 72px; }
+.as-win.rest .as-id, .as-win.rest .as-hello { display: none; }
+.as-hi { display: none; max-width: 600px; margin: 0; font-size: 16px; line-height: 1.45; }
+.as-win.rest .as-hi { display: block; }
+.as-win.rest .as-log { flex: none; overflow: visible; padding: 16px 24px 24px; -webkit-mask: none; mask: none; }
+.as-win.rest .as-log .as-row { justify-content: center; }
+.as-win.rest .as-full { position: absolute; top: 4px; right: 4px; margin: 0; }
 
 /* ---- the mark (assistant-mark.js): orange on a quiet circle, cut off at the circle ---- */
 .as-px { display: block; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; cursor: default; }
@@ -62,7 +74,7 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
 .as-chip:hover { background: var(--orange); border-color: var(--orange); color: #000; }
 .as-chip.act { border-color: var(--btn-bg); background: var(--btn-bg); color: var(--btn-ink); }
 .as-chip.act:hover { border-color: var(--blue); background: var(--blue); color: #fff; }
-.as-form { flex: none; display: flex; align-items: flex-end; gap: 8px; margin: 0 20px; padding: 6px 6px 6px 14px; border: 1px solid rgba(var(--ink-rgb),.5); border-radius: 12px; }
+.as-form { flex: none; display: flex; align-items: flex-end; gap: 8px; margin: 0 20px 20px; padding: 6px 6px 6px 14px; border: 1px solid rgba(var(--ink-rgb),.5); border-radius: 12px; }
 .as-form:focus-within { border-color: var(--blue-text); }
 .as-form textarea { flex: 1; min-width: 0; height: 40px; max-height: 120px; padding: 10px 0; border: 0; background: none; color: inherit; font: 400 14px/20px var(--mono); resize: none; outline: none; overflow-y: hidden; }
 .as-form textarea::placeholder { color: rgba(var(--ink-rgb),.6); }
@@ -89,7 +101,13 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
   .as-px { width: 48px; height: 48px; }
   .as-log { padding: 16px 16px 40px; }
   .as-chip { min-height: 44px; border-radius: 22px; padding: 10px 14px; }
-  .as-form { margin: 0 12px; padding-left: 12px; gap: 4px; }
+  .as-form { margin: 0 12px 12px; padding-left: 12px; gap: 4px; }
+  .as-win.rest .as-head { gap: 10px; padding: 18px 44px 0; }
+  .as-win.rest .as-px { width: 56px; height: 56px; }
+  .as-hi { font-size: 14px; line-height: 1.4; }
+  .as-win.rest .as-log { padding: 12px 12px 12px; }
+  .as-win.rest .as-row { gap: 6px; }
+  .as-win.rest .as-chip { min-height: 40px; padding: 8px 12px; border-radius: 20px; font-size: 12.5px; text-align: center; }
   .as-ask { margin: 0 12px 8px; }
   .as-mic, .as-send { width: 44px; height: 44px; }
   .as-form textarea { font-size: 16px; }         /* iOS zooms into smaller fields */
@@ -100,4 +118,5 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
   .as-msg.wait i { animation: none; opacity: .7; }
   .as-mic[aria-pressed="true"] { animation: none; }
   .as-win.full { animation: none; }
+  .as-win { transition: none; }
 }
