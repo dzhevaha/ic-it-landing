@@ -9,7 +9,7 @@
    and glows softly while the visitor is in the assistant */
 @property --as-a { syntax: "<angle>"; inherits: false; initial-value: 120deg; }
 @keyframes as-turn { to { --as-a: 480deg; } }
-.as-win { display: flex; flex-direction: column; height: clamp(440px, calc(100vh - 360px), 600px); height: clamp(440px, calc(100dvh - 360px), 600px);
+.as-win { display: flex; flex-direction: column; height: clamp(480px, calc(100vh - 300px), 660px); height: clamp(480px, calc(100dvh - 300px), 660px);
           overflow: hidden; color: var(--ink); border: 2px solid transparent; border-radius: 20px;
           background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
           position: relative; animation: as-turn 6s linear infinite paused; transition: box-shadow .3s ease, height .5s cubic-bezier(.2,.8,.2,1); }
@@ -19,14 +19,15 @@
 /* ---- compact start (.rest): the mark in the middle, a greeting under it, four questions, the field — no name, no history;
    the first question removes .rest and the window grows to its working height (assistant.js) ---- */
 .as-win.rest { height: auto; }
-.as-win.rest .as-head { flex-direction: column; gap: 16px; padding: 32px 24px 4px; border-bottom: 0; text-align: center; }
+/* the same head in both states: the mark in the middle, the greeting under it (no name, no demo line) */
+.as-win .as-head { position: relative; flex-direction: column; gap: 12px; padding: 24px 56px 18px; text-align: center; }
+.as-win .as-id, .as-win .as-hello { display: none; }
+.as-hi { display: block; max-width: 600px; margin: 0; font-size: 16px; line-height: 1.45; }
+.as-win .as-full { position: absolute; top: 4px; right: 4px; margin: 0; }
+.as-win.rest .as-head { gap: 16px; padding: 32px 56px 4px; border-bottom: 0; }
 .as-win.rest .as-px { width: 72px; height: 72px; }
-.as-win.rest .as-id, .as-win.rest .as-hello { display: none; }
-.as-hi { display: none; max-width: 600px; margin: 0; font-size: 16px; line-height: 1.45; }
-.as-win.rest .as-hi { display: block; }
 .as-win.rest .as-log { flex: none; overflow: visible; padding: 16px 24px 24px; -webkit-mask: none; mask: none; }
 .as-win.rest .as-log .as-row { justify-content: center; }
-.as-win.rest .as-full { position: absolute; top: 4px; right: 4px; margin: 0; }
 
 /* ---- the mark (assistant-mark.js): orange on a quiet circle, cut off at the circle ---- */
 .as-px { display: block; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; cursor: default; }
@@ -102,6 +103,8 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
   .as-log { padding: 16px 16px 40px; }
   .as-chip { min-height: 44px; border-radius: 22px; padding: 10px 14px; }
   .as-form { margin: 0 12px 12px; padding-left: 12px; gap: 4px; }
+  .as-win .as-head { gap: 8px; padding: 14px 44px 12px; }
+  .as-win .as-px { width: 48px; height: 48px; }
   .as-win.rest .as-head { gap: 10px; padding: 18px 44px 0; }
   .as-win.rest .as-px { width: 56px; height: 56px; }
   .as-hi { font-size: 14px; line-height: 1.4; }

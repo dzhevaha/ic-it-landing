@@ -88,7 +88,7 @@
 }
 </style>
 <link rel="stylesheet" href="assets/common.css?v=38e208b5">
-<link rel="stylesheet" href="assets/assistant.css?v=7bf6f575">
+<link rel="stylesheet" href="assets/assistant.css?v=802c9d0f">
 <style>
   /* tokens, base, footer and the language dropdown live in assets/common.css (shared with the legal pages) */
   /* everything sits above the fixed WebGL layer (pixels + cubes) */
@@ -213,7 +213,7 @@
   }
   .cta-text p { margin: 0; width: calc(670 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.35; }
   /* the assistant in place of the old form (Figma 2072:350 width) */
-  .as-host { width: max(560px, calc(800 * var(--u))); max-width: 100%; }
+  .as-host { width: clamp(560px, calc(800 * var(--u)), 800px); max-width: 100%; }   /* no wider than at 1440 */
   /* narrow desktops (900–1200 px): body texts never drop below a readable size */
   @media (min-width: 1200px), (min-width: 900px) and (orientation: landscape) {
     .sol-head p { font-size: max(13px, calc(16 * var(--u))); }
