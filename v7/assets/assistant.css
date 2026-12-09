@@ -34,9 +34,11 @@
 /* ---- the mark (assistant-mark.js): orange on a quiet circle, cut off at the circle ---- */
 .as-px { display: block; flex: none; box-sizing: border-box; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; cursor: default;
          /* the same turning gradient ring as the window's border (runs with it on hover / focus) */
-         border: 2px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
+         border: 2px solid transparent; background: linear-gradient(var(--as-card), var(--as-card)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
          animation: as-turn 6s linear infinite paused; }
-.as-px .m-bg { fill: var(--footer-bg); }
+:root { --as-card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --as-card: #1C1D1F; } }
+.as-px .m-bg { fill: var(--as-card); }   /* the mark on white */
 .as-px .m-s, .as-px .m-b, .as-px .m-d { fill: var(--orange); }
 
 .as-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
