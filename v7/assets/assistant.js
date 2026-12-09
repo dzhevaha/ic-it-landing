@@ -51,7 +51,7 @@
     if (chips) chips.remove();
     chips = null; chipIds = ids || [];
     if (!chipIds.length) return;
-    chips = el('div', 'as-row'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', t('as.suggest'));
+    chips = el('div', 'as-row as-sug'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', t('as.suggest'));
     for (const id of chipIds) {
       const b = el('button', 'as-chip', P.label(id)); b.type = 'button';
       b.addEventListener('click', () => { if (!busy) ask(P.label(id), id); });

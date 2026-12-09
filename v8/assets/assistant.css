@@ -1,0 +1,149 @@
+/* ic assistant — a section of the page, in place of the old contact form (#asHost in the call to action). Tokens: common.css */
+.as { --as-glow: -5px 2px 22px rgba(0,69,230,.12), 0 3px 26px rgba(138,43,255,.12), 5px 2px 22px rgba(255,109,25,.12);
+      width: 100%; font-family: var(--mono); text-align: left; }
+.as [hidden] { display: none !important; }
+.as button { font-family: inherit; }
+.as :focus-visible:not(textarea) { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+
+/* blue → violet → orange border (the fill on the padding box, the gradient under it shows as the border); it turns slowly
+   and glows softly while the visitor is in the assistant */
+@property --as-a { syntax: "<angle>"; inherits: false; initial-value: 120deg; }
+@keyframes as-turn { to { --as-a: 480deg; } }
+.as-win { display: flex; flex-direction: column; height: clamp(480px, calc(100vh - 300px), 660px); height: clamp(480px, calc(100dvh - 300px), 660px);
+          overflow: visible; color: var(--ink); border: 2px solid transparent; border-radius: 20px;
+          background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
+          position: relative; animation: as-turn 6s linear infinite paused; transition: box-shadow .3s ease, height .5s cubic-bezier(.2,.8,.2,1); }
+.as-win:focus-within, .as-win:hover, .as-win:focus-within .as-px, .as-win:hover .as-px { animation-play-state: running; }
+.as-win:focus-within { box-shadow: var(--as-glow); }
+
+/* ---- compact start (.rest): the mark in the middle, a greeting under it, four questions, the field — no name, no history;
+   the first question removes .rest and the window grows to its working height (assistant.js) ---- */
+.as-win.rest { height: auto; }
+/* the same head in both states: the mark in the middle, the greeting under it (no name, no demo line) */
+/* the mark sits on the window's top edge, in the middle (half above the border) */
+.as-host { padding-top: 38px; }
+.as-win .as-head { position: relative; flex-direction: column; gap: 12px; padding: 50px 56px 18px; text-align: center; }
+.as-win .as-px { position: absolute; left: 50%; top: -38px; width: 72px; height: 72px; margin-left: -36px; z-index: 1; }
+.as-win .as-id, .as-win .as-hello { display: none; }
+.as-hi { display: block; max-width: 600px; margin: 0; font-size: 16px; line-height: 1.45; }
+.as-win .as-full { position: absolute; top: 4px; right: 4px; margin: 0; }
+.as-win.rest .as-head { padding: 50px 56px 4px; border-bottom: 0; }
+.as-win.rest .as-log { flex: none; overflow: visible; padding: 16px 24px 24px; -webkit-mask: none; mask: none; }
+.as-win.rest .as-log .as-row { justify-content: center; }
+
+/* ---- v8: at rest the window is a plain white card with a grey border (and so is the mark); the turning gradient ring
+   shows only once the chat is active: a question asked, or the field / a button in focus ---- */
+:root { --as-card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --as-card: #1C1D1F; } }
+.as-win.rest:not(:focus-within) { background: linear-gradient(var(--as-card), var(--as-card)) padding-box, linear-gradient(var(--line), var(--line)) border-box; border-width: 1px; padding: 1px; }
+.as-win.rest:not(:focus-within) .as-px { background: linear-gradient(var(--as-card), var(--as-card)) padding-box, linear-gradient(var(--line), var(--line)) border-box; border-width: 1px; padding: 1px; }
+.as-win.rest:not(:focus-within) .as-px .m-bg { fill: var(--as-card); }
+
+/* ---- the mark (assistant-mark.js): orange on a quiet circle, cut off at the circle ---- */
+.as-px { display: block; flex: none; box-sizing: border-box; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; cursor: default;
+         /* the same turning gradient ring as the window's border (runs with it on hover / focus) */
+         border: 2px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
+         animation: as-turn 6s linear infinite paused; }
+.as-px .m-bg { fill: var(--footer-bg); }
+.as-px .m-s, .as-px .m-b, .as-px .m-d { fill: var(--orange); }
+
+.as-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.as-id { flex: 1; min-width: 0; }
+/* phones: the chat can be opened over the whole screen and back */
+.as-full { display: none; flex: none; align-self: flex-start; width: 44px; height: 44px; margin: -12px -12px 0 0;   /* the icon (20px in a 44px target) sits on the header's top and right padding */ padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.as-full svg { display: block; width: 20px; height: 20px; margin: auto; }
+.as-full .i-off, .as-win.full .as-full .i-on { display: none; }
+.as-win.full .as-full .i-off { display: block; }
+.as-win.full .as-head { padding-top: 16px; }
+.as-win.full .as-px { position: static; margin: 0; width: 56px; height: 56px; }
+.as-win.full { overflow: hidden; position: fixed; inset: 0; z-index: 1000; width: auto; height: 100vh; height: 100dvh; border: 0; border-radius: 0;
+               padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); box-shadow: none; animation: as-full-in .22s ease; }
+@keyframes as-full-in { from { opacity: 0; transform: scale(.98); } }
+html.as-full-on { overflow: hidden; }
+html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its own (z-index 1): lift it over the footer and the game */
+.as-id h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.2; letter-spacing: -.04em; }
+.as-status { margin: 0; font-size: 12px; line-height: 1.35; color: rgba(var(--ink-rgb),.65); }
+.as-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: var(--orange); color: #000; font: 500 11px/1.2 var(--mono); letter-spacing: 0; vertical-align: 2px; }
+/* the talk fades out at both ends; the padding keeps the last line clear of the fade */
+.as-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 20px 20px 40px; display: flex; flex-direction: column; gap: 12px;
+          font-size: 14px; line-height: 1.5;
+          -webkit-mask: linear-gradient(transparent, #000 20px, #000 calc(100% - 40px), transparent); mask: linear-gradient(transparent, #000 20px, #000 calc(100% - 40px), transparent); }
+.as-log:focus-visible { outline: none; }
+/* scrollbar: just a slim rounded thumb, no track and no arrows */
+.as-log::-webkit-scrollbar { width: 10px; }
+.as-log::-webkit-scrollbar-track { background: transparent; }
+.as-log::-webkit-scrollbar-button { display: none; height: 0; }
+.as-log::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 10px; background: rgba(var(--ink-rgb), .22) padding-box; }
+.as-log::-webkit-scrollbar-thumb:hover { background-color: rgba(var(--ink-rgb), .4); }
+@supports (-moz-appearance: none) { .as-log { scrollbar-width: thin; scrollbar-color: rgba(var(--ink-rgb), .25) transparent; } }
+.as-log > * { flex: none; }
+.as-msg { max-width: 88%; margin: 0; padding: 12px 14px; border-radius: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.as-msg.bot { align-self: flex-start; background: var(--footer-bg); border-bottom-left-radius: 0; }
+.as-msg.me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 0; }
+.as-msg.err { border: 1px solid var(--orange); background: none; }
+.as-msg.wait { display: flex; gap: 6px; padding: 18px 16px; }
+.as-msg.wait i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: as-dot 1.1s ease-in-out infinite; }
+.as-msg.wait i:nth-child(2) { animation-delay: .18s; } .as-msg.wait i:nth-child(3) { animation-delay: .36s; }
+@keyframes as-dot { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: none; } }
+.as-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.as-chip { min-height: 36px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 18px; background: none; color: inherit; font-size: 13px; line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer; }
+.as-chip:hover { background: var(--orange); border-color: var(--orange); color: #000; }
+.as-chip.act { border-color: var(--btn-bg); background: var(--btn-bg); color: var(--btn-ink); }
+.as-chip.act:hover { border-color: var(--blue); background: var(--blue); color: #fff; }
+.as-form { flex: none; display: flex; align-items: flex-end; gap: 8px; margin: 0 20px 20px; padding: 6px 6px 6px 14px; border: 1px solid rgba(var(--ink-rgb),.5); border-radius: 12px; }
+.as-form:focus-within { border-color: var(--blue-text); }
+.as-form textarea { flex: 1; min-width: 0; height: 40px; max-height: 120px; padding: 10px 0; border: 0; background: none; color: inherit; font: 400 14px/20px var(--mono); resize: none; outline: none; overflow-y: hidden; }
+.as-form textarea::placeholder { color: rgba(var(--ink-rgb),.6); }
+.as-send { flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--btn-bg); color: var(--btn-ink); cursor: pointer; }
+.as-send svg { display: block; width: 16px; height: 16px; margin: auto; }
+.as-send:hover { background: var(--blue); color: #fff; }
+.as-send:disabled { background: var(--footer-bg); color: rgba(var(--ink-rgb),.45); cursor: default; }
+.as-mic { flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.as-mic svg { display: block; width: 18px; height: 18px; margin: auto; }
+.as-mic:hover { color: var(--blue-text); }
+.as-mic[aria-pressed="true"] { background: var(--orange); color: #000; animation: as-pulse 1.4s ease-out infinite; }
+@keyframes as-pulse { from { box-shadow: 0 0 0 0 rgba(255,109,25,.55); } to { box-shadow: 0 0 0 10px rgba(255,109,25,0); } }
+.as-ask { flex: none; margin: 0 20px 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; line-height: 1.45; }
+.as-ask p { margin: 0 0 10px; }
+.as-note { flex: none; margin: 0; padding: 10px 20px 14px; font-size: 11px; line-height: 1.4; color: rgba(var(--ink-rgb),.65); }
+.as-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 899px), (max-width: 1199px) and (orientation: portrait) {
+  /* the headline, the text and the chat fit one screen with the browser bars shown (svh): --as-head = headline + text +
+     the gap above the chat (set by assistant.js), 64px = a strip above and below for the cubes */
+  .as-win { height: clamp(340px, calc(100vh - var(--as-head, 200px) - 92px), 560px); height: clamp(340px, calc(100svh - var(--as-head, 200px) - 92px), 560px); border-radius: 16px; }
+  .as-full { display: block; }
+  .as-head { padding: 12px 16px; }
+  .as-px { width: 48px; height: 48px; }
+  .as-log { padding: 16px 16px 40px; }
+  .as-chip { min-height: 44px; border-radius: 22px; padding: 10px 14px; }
+  .as-form { margin: 0 12px 12px; padding-left: 12px; gap: 4px; }
+  .as-host { padding-top: 28px; }
+  .as-win .as-head { gap: 8px; padding: 36px 64px 12px; }   /* the greeting keeps clear of the full-screen icon */
+  .as-win .as-px { top: -28px; width: 56px; height: 56px; margin-left: -28px; }
+  .as-win.rest .as-head { padding: 36px 64px 0; }
+  .as-win.full .as-head { padding-top: 12px; }
+  .as-win.full .as-px { width: 44px; height: 44px; }
+  .as-hi { font-size: 14px; line-height: 1.4; }
+  .as-win.rest .as-log { padding: 12px 12px 12px; }
+  .as-win.rest .as-row { gap: 6px; }
+  /* the suggestions: one row that scrolls sideways out from under the window's edge (centred while they fit) */
+  .as-sug { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .as-sug::-webkit-scrollbar { display: none; }
+  .as-sug .as-chip { flex: none; white-space: nowrap; }
+  .as-win.rest .as-log .as-sug { justify-content: flex-start; margin: 0 -12px; padding: 0 12px; scroll-padding: 0 12px; }
+  .as-win.rest .as-sug .as-chip:first-child { margin-left: auto; }
+  .as-win.rest .as-sug .as-chip:last-child { margin-right: auto; }
+  .as-win.rest .as-chip { min-height: 40px; padding: 8px 12px; border-radius: 20px; font-size: 12.5px; text-align: center; }
+  .as-ask { margin: 0 12px 8px; }
+  .as-mic, .as-send { width: 44px; height: 44px; }
+  .as-form textarea { font-size: 16px; }         /* iOS zooms into smaller fields */
+  .as-note { padding: 10px 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-win, .as-px { animation: none; }
+  .as-msg.wait i { animation: none; opacity: .7; }
+  .as-mic[aria-pressed="true"] { animation: none; }
+  .as-win.full { animation: none; }
+  .as-win { transition: none; }
+}

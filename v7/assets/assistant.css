@@ -111,14 +111,21 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
   .as-chip { min-height: 44px; border-radius: 22px; padding: 10px 14px; }
   .as-form { margin: 0 12px 12px; padding-left: 12px; gap: 4px; }
   .as-host { padding-top: 28px; }
-  .as-win .as-head { gap: 8px; padding: 36px 44px 12px; }
+  .as-win .as-head { gap: 8px; padding: 36px 64px 12px; }   /* the greeting keeps clear of the full-screen icon */
   .as-win .as-px { top: -28px; width: 56px; height: 56px; margin-left: -28px; }
-  .as-win.rest .as-head { padding: 36px 44px 0; }
+  .as-win.rest .as-head { padding: 36px 64px 0; }
   .as-win.full .as-head { padding-top: 12px; }
   .as-win.full .as-px { width: 44px; height: 44px; }
   .as-hi { font-size: 14px; line-height: 1.4; }
   .as-win.rest .as-log { padding: 12px 12px 12px; }
   .as-win.rest .as-row { gap: 6px; }
+  /* the suggestions: one row that scrolls sideways out from under the window's edge (centred while they fit) */
+  .as-sug { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .as-sug::-webkit-scrollbar { display: none; }
+  .as-sug .as-chip { flex: none; white-space: nowrap; }
+  .as-win.rest .as-log .as-sug { justify-content: flex-start; margin: 0 -12px; padding: 0 12px; scroll-padding: 0 12px; }
+  .as-win.rest .as-sug .as-chip:first-child { margin-left: auto; }
+  .as-win.rest .as-sug .as-chip:last-child { margin-right: auto; }
   .as-win.rest .as-chip { min-height: 40px; padding: 8px 12px; border-radius: 20px; font-size: 12.5px; text-align: center; }
   .as-ask { margin: 0 12px 8px; }
   .as-mic, .as-send { width: 44px; height: 44px; }
