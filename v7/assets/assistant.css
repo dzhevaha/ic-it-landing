@@ -13,7 +13,7 @@
           overflow: visible; color: var(--ink); border: 2px solid transparent; border-radius: 20px;
           background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
           position: relative; animation: as-turn 6s linear infinite paused; transition: box-shadow .3s ease, height .5s cubic-bezier(.2,.8,.2,1); }
-.as-win:focus-within, .as-win:hover { animation-play-state: running; }
+.as-win:focus-within, .as-win:hover, .as-win:focus-within .as-px, .as-win:hover .as-px { animation-play-state: running; }
 .as-win:focus-within { box-shadow: var(--as-glow); }
 
 /* ---- compact start (.rest): the mark in the middle, a greeting under it, four questions, the field — no name, no history;
@@ -32,7 +32,10 @@
 .as-win.rest .as-log .as-row { justify-content: center; }
 
 /* ---- the mark (assistant-mark.js): orange on a quiet circle, cut off at the circle ---- */
-.as-px { display: block; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; cursor: default; }
+.as-px { display: block; flex: none; box-sizing: border-box; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; cursor: default;
+         /* the same turning gradient ring as the window's border (runs with it on hover / focus) */
+         border: 2px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
+         animation: as-turn 6s linear infinite paused; }
 .as-px .m-bg { fill: var(--footer-bg); }
 .as-px .m-s, .as-px .m-b, .as-px .m-d { fill: var(--orange); }
 
@@ -123,7 +126,7 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
   .as-note { padding: 10px 16px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .as-win { animation: none; }
+  .as-win, .as-px { animation: none; }
   .as-msg.wait i { animation: none; opacity: .7; }
   .as-mic[aria-pressed="true"] { animation: none; }
   .as-win.full { animation: none; }
