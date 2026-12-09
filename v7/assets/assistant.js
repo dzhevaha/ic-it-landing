@@ -237,7 +237,7 @@
   addEventListener('ic-lang', () => { words(); talk.forEach(e => { if (!e.busy) e.node.textContent = e.text(); }); if (chips) showChips(chipIds); });
 
   words(); S.base('ready');
-  add('bot', () => t('as.hello')).node.classList.add('as-hello'); showChips(phone() ? P.start.filter(id => id !== 'bank') : P.start);   // phones: three, so the compact block fits with room for the cubes   // the hello (it says it's a demo) shows once the talk starts
+  add('bot', () => t('as.hello')).node.classList.add('as-hello'); showChips(P.start);   // the hello (it says it's a demo) shows once the talk starts
   // the first time the assistant comes into view it says hello (after the mark's intro)
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bored(); } }, { threshold: 0.4 });

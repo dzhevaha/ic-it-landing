@@ -10,7 +10,7 @@
 @property --as-a { syntax: "<angle>"; inherits: false; initial-value: 120deg; }
 @keyframes as-turn { to { --as-a: 480deg; } }
 .as-win { display: flex; flex-direction: column; height: clamp(480px, calc(100vh - 300px), 660px); height: clamp(480px, calc(100dvh - 300px), 660px);
-          overflow: hidden; color: var(--ink); border: 2px solid transparent; border-radius: 20px;
+          overflow: visible; color: var(--ink); border: 2px solid transparent; border-radius: 20px;
           background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(var(--as-a, 120deg), #0045E6, #8A2BFF 50%, #FF6D19) border-box;
           position: relative; animation: as-turn 6s linear infinite paused; transition: box-shadow .3s ease, height .5s cubic-bezier(.2,.8,.2,1); }
 .as-win:focus-within, .as-win:hover { animation-play-state: running; }
@@ -20,12 +20,14 @@
    the first question removes .rest and the window grows to its working height (assistant.js) ---- */
 .as-win.rest { height: auto; }
 /* the same head in both states: the mark in the middle, the greeting under it (no name, no demo line) */
-.as-win .as-head { position: relative; flex-direction: column; gap: 12px; padding: 24px 56px 18px; text-align: center; }
+/* the mark sits on the window's top edge, in the middle (half above the border) */
+.as-host { padding-top: 38px; }
+.as-win .as-head { position: relative; flex-direction: column; gap: 12px; padding: 50px 56px 18px; text-align: center; }
+.as-win .as-px { position: absolute; left: 50%; top: -38px; width: 72px; height: 72px; margin-left: -36px; z-index: 1; }
 .as-win .as-id, .as-win .as-hello { display: none; }
 .as-hi { display: block; max-width: 600px; margin: 0; font-size: 16px; line-height: 1.45; }
 .as-win .as-full { position: absolute; top: 4px; right: 4px; margin: 0; }
-.as-win.rest .as-head { gap: 16px; padding: 32px 56px 4px; border-bottom: 0; }
-.as-win.rest .as-px { width: 72px; height: 72px; }
+.as-win.rest .as-head { padding: 50px 56px 4px; border-bottom: 0; }
 .as-win.rest .as-log { flex: none; overflow: visible; padding: 16px 24px 24px; -webkit-mask: none; mask: none; }
 .as-win.rest .as-log .as-row { justify-content: center; }
 
@@ -41,7 +43,9 @@
 .as-full svg { display: block; width: 20px; height: 20px; margin: auto; }
 .as-full .i-off, .as-win.full .as-full .i-on { display: none; }
 .as-win.full .as-full .i-off { display: block; }
-.as-win.full { position: fixed; inset: 0; z-index: 1000; width: auto; height: 100vh; height: 100dvh; border: 0; border-radius: 0;
+.as-win.full .as-head { padding-top: 16px; }
+.as-win.full .as-px { position: static; margin: 0; width: 56px; height: 56px; }
+.as-win.full { overflow: hidden; position: fixed; inset: 0; z-index: 1000; width: auto; height: 100vh; height: 100dvh; border: 0; border-radius: 0;
                padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); box-shadow: none; animation: as-full-in .22s ease; }
 @keyframes as-full-in { from { opacity: 0; transform: scale(.98); } }
 html.as-full-on { overflow: hidden; }
@@ -96,17 +100,19 @@ html.as-full-on .cta-sec { z-index: 1000; }   /* the section is a layer of its o
 @media (max-width: 899px), (max-width: 1199px) and (orientation: portrait) {
   /* the headline, the text and the chat fit one screen with the browser bars shown (svh): --as-head = headline + text +
      the gap above the chat (set by assistant.js), 64px = a strip above and below for the cubes */
-  .as-win { height: clamp(340px, calc(100vh - var(--as-head, 200px) - 64px), 560px); height: clamp(340px, calc(100svh - var(--as-head, 200px) - 64px), 560px); border-radius: 16px; }
+  .as-win { height: clamp(340px, calc(100vh - var(--as-head, 200px) - 92px), 560px); height: clamp(340px, calc(100svh - var(--as-head, 200px) - 92px), 560px); border-radius: 16px; }
   .as-full { display: block; }
   .as-head { padding: 12px 16px; }
   .as-px { width: 48px; height: 48px; }
   .as-log { padding: 16px 16px 40px; }
   .as-chip { min-height: 44px; border-radius: 22px; padding: 10px 14px; }
   .as-form { margin: 0 12px 12px; padding-left: 12px; gap: 4px; }
-  .as-win .as-head { gap: 8px; padding: 14px 44px 12px; }
-  .as-win .as-px { width: 48px; height: 48px; }
-  .as-win.rest .as-head { gap: 10px; padding: 18px 44px 0; }
-  .as-win.rest .as-px { width: 56px; height: 56px; }
+  .as-host { padding-top: 28px; }
+  .as-win .as-head { gap: 8px; padding: 36px 44px 12px; }
+  .as-win .as-px { top: -28px; width: 56px; height: 56px; margin-left: -28px; }
+  .as-win.rest .as-head { padding: 36px 44px 0; }
+  .as-win.full .as-head { padding-top: 12px; }
+  .as-win.full .as-px { width: 44px; height: 44px; }
   .as-hi { font-size: 14px; line-height: 1.4; }
   .as-win.rest .as-log { padding: 12px 12px 12px; }
   .as-win.rest .as-row { gap: 6px; }
